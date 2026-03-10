@@ -7,10 +7,18 @@
 static void print_reg(const char *label, const struct bpf_reg_state *r)
 {
 	printf("%s:\n", label);
-	printf("  s32: [0x%08x, 0x%08x]\n", (u32)r->s32_min_value, (u32)r->s32_max_value);
-	printf("  u32: [0x%08x, 0x%08x]\n", r->u32_min_value, r->u32_max_value);
-	printf("  s64: [0x%016llx, 0x%016llx]\n", (unsigned long long)(u64)r->smin_value, (unsigned long long)(u64)r->smax_value);
-	printf("  u64: [0x%016llx, 0x%016llx]\n", (unsigned long long)r->umin_value, (unsigned long long)r->umax_value);
+	printf("  s32: [0x%08x, 0x%08x] [%d, %d]\n",
+	       (u32)r->s32_min_value, (u32)r->s32_max_value,
+	       r->s32_min_value, r->s32_max_value);
+	printf("  u32: [0x%08x, 0x%08x] [%u, %u]\n",
+	       r->u32_min_value, r->u32_max_value,
+	       r->u32_min_value, r->u32_max_value);
+	printf("  s64: [0x%016llx, 0x%016llx] [%lld, %lld]\n",
+	       (unsigned long long)(u64)r->smin_value, (unsigned long long)(u64)r->smax_value,
+	       (long long)r->smin_value, (long long)r->smax_value);
+	printf("  u64: [0x%016llx, 0x%016llx] [%llu, %llu]\n",
+	       (unsigned long long)r->umin_value, (unsigned long long)r->umax_value,
+	       (unsigned long long)r->umin_value, (unsigned long long)r->umax_value);
 }
 
 static void usage(const char *prog)
