@@ -14,6 +14,6 @@ clean:
 	rm -f $(TARGET) compile_commands.json
 
 cbmc: $(CBMC_SRC) $(HEADERS)
-	cbmc --trace -I. $(CBMC_SRC)
+	cbmc --trace -I. $(CBMC_SRC) --stop-on-fail
 
 .PHONY: all clean cbmc

@@ -55,15 +55,27 @@ int main(void)
 		reg_bounds_sync_new(&a);
 		reg_bounds_sync_old(&b);
 
-		assert(a.smin_value >= b.smin_value);
-		assert(a.smax_value <= b.smax_value);
-		assert(a.umin_value >= b.umin_value);
-		assert(a.umax_value <= b.umax_value);
+		bool old_better = a.smin_value < b.smin_value ||
+				  a.smax_value > b.smax_value ||
+				  a.umin_value < b.umin_value ||
+				  a.umax_value > b.umax_value ||
+				  a.s32_min_value < b.s32_min_value ||
+				  a.s32_max_value > b.s32_max_value ||
+				  a.u32_min_value < b.u32_min_value ||
+				  a.u32_max_value > b.u32_max_value;
+		assert(!old_better);
 
-		assert(a.s32_min_value >= b.s32_min_value);
-		assert(a.s32_max_value <= b.s32_max_value);
-		assert(a.u32_min_value >= b.u32_min_value);
-		assert(a.u32_max_value <= b.u32_max_value);
+		/*
+		 * assert(a.smin_value >= b.smin_value);
+		 * assert(a.smax_value <= b.smax_value);
+		 * assert(a.umin_value >= b.umin_value);
+		 * assert(a.umax_value <= b.umax_value);
+		 *
+		 * assert(a.s32_min_value >= b.s32_min_value);
+		 * assert(a.s32_max_value <= b.s32_max_value);
+		 * assert(a.u32_min_value >= b.u32_min_value);
+		 * assert(a.u32_max_value <= b.u32_max_value);
+		 */
 	}
 
         return 0;

@@ -326,4 +326,5 @@ void reg_bounds_sync_new(struct bpf_reg_state *reg)
 {
 	__reg_deduce_bounds(reg);
 	__reg_deduce_bounds(reg);
+	__reg_deduce_bounds(reg);
 }
