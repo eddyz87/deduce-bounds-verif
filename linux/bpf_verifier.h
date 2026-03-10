@@ -17,4 +17,5 @@ struct bpf_reg_state {
 };
 
 void reg_bounds_sync_old(struct bpf_reg_state *reg);
-void reg_bounds_sync_new(struct bpf_reg_state *reg);
+void reg_bounds_sync_new2(struct bpf_reg_state *reg);
+void reg_bounds_sync_new3(struct bpf_reg_state *reg);
